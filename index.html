@@ -6,10 +6,27 @@
     <title>Document</title>
 </head>
 <body>
+    <div id="container"></div>
     <script>
         let humanScore = 0;
         let computerScore = 0;
-        playGame();
+
+        const container = document.querySelector("#container");
+
+        const rockBtn = document.createElement("button");
+        rockBtn.textContent = "Rock";
+        rockBtn.addEventListener("click",function(){ playRound("rock")});
+        const paperBtn = document.createElement("button");
+        paperBtn.textContent = "Paper";
+        paperBtn.addEventListener("click",function() {playRound("paper")});
+        const scissorBtn = document.createElement("button");
+        scissorBtn.textContent = "Scissor";
+        scissorBtn.addEventListener("click", function() {playRound("scissors")});
+
+        container.appendChild(rockBtn);
+        container.appendChild(paperBtn);
+        container.appendChild(scissorBtn);
+
         //console.log(`Computer choice: ${getComputerChoice()}`);
         //console.log(`Human choice: ${getHumanChoice()}`);
         //playRound(humanChoice, computerChoice);
@@ -56,14 +73,13 @@
             if (answer === "rock" || answer === "paper" || answer === "scissors"){
                 i++;
             } else {
-                console.log(`Sorry, I don't know what "${answer}" is!`);
+                console.log(`Sorry, I don't know what "${answer}"git  is!`);
             }
            }
            return answer;
         }
 
-        function playRound(){
-            let humanSelection = getHumanChoice();
+        function playRound(humanSelection){
             let computerSelection = getComputerChoice();
             if (humanSelection === computerSelection){
                 console.log(`Tie! You both picked ${humanSelection}!`);
@@ -113,13 +129,6 @@
             } else {
                 console.log(`You win! Computer Score: ${computerScore} Human Score: ${humanScore}`)
             }
-        }
-
-        function playGame(){
-            for(let i = 0; i < 5; i++){
-                playRound();
-            }
-            getWinner();
         }
 
         //p r s
